@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Nova Solicitação de Alteração" icon-name="standard:service_appointment">
+        <div class="slds-p-around_medium">
+            <lightning-messages></lightning-messages>
+            
+            <lightning-input
+                label="Tipo de Solicitação"
+                value={requestType}
+                onchange={handleRequestTypeChange}
+                options={requestTypeOptions}
+                required>
+            </lightning-input>
+            
+            <lightning-textarea
+                label="Valor Atual"
+                value={oldValue}
+                readonly>
+            </lightning-textarea>
+            
+            <lightning-textarea
+                label="Novo Valor"
+                value={newValue}
+                onchange={handleNewValueChange}
+                required>
+            </lightning-textarea>
+            
+            <lightning-input
+                label="Motivo da Alteração"
+                value={reason}
+                onchange={handleReasonChange}
+                required>
+            </lightning-input>
+            
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Enviar Solicitação"
+                    variant="brand"
+                    onclick={handleSubmit}
+                    disabled={isLoading}>
+                </lightning-button>
+                
+                <lightning-button
+                    label="Cancelar"
+                    variant="neutral"
+                    onclick={handleCancel}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

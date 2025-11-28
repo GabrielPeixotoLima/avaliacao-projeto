@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Solicitações Pendentes de Aprovação" icon-name="standard:approval">
+        <div class="slds-p-around_medium">
+            <template if:true={changeRequests.data}>
+                <lightning-datatable
+                    key-field="id"
+                    data={changeRequests.data}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            
+            <template if:true={changeRequests.error}>
+                <div class="slds-text-color_error">
+                    Erro ao carregar solicitações
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
